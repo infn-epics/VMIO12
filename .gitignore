@@ -1,0 +1,8 @@
+O.*
+bin/
+lib/
+db/
+dbd/
+include/
+configure/*.local
+tests/test_core

@@ -1,0 +1,24 @@
+# VMIO12 carrier. Macros: P, R, PORT
+record(bi, "$(P)$(R)Online") {
+    field(DESC, "VMIO12 carrier answers")
+    field(DTYP, "asynInt32")
+    field(INP, "@asyn($(PORT),0)ONLINE")
+    field(SCAN, "I/O Intr")
+    field(ZNAM, "Offline")
+    field(ONAM, "Online")
+    field(ZSV, "MAJOR")
+}
+record(longin, "$(P)$(R)Errors") {
+    field(DESC, "VME and setup errors since boot")
+    field(DTYP, "asynInt32")
+    field(INP, "@asyn($(PORT),0)ERRORS")
+    field(SCAN, "I/O Intr")
+}
+record(bi, "$(P)$(R)WritesEnabled") {
+    field(DESC, "Motion and lamps allowed")
+    field(DTYP, "asynInt32")
+    field(INP, "@asyn($(PORT),0)WRITABLE")
+    field(PINI, "YES")
+    field(ZNAM, "Read only")
+    field(ONAM, "Enabled")
+}

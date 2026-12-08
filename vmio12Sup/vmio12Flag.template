@@ -1,0 +1,121 @@
+# Pneumatic flag on a VMIO12 carrier. Macros: P, R, PORT, FLAG (0..5)
+#
+# Move and Lamp* follow changes of the hardware. A refused command (moving,
+# offline, read only) does nothing: the record keeps the refused value with a
+# WRITE alarm until the next change. Position is the real position.
+record(bo, "$(P)$(R)Move") {
+    field(DESC, "Insert or retract the flag")
+    field(DTYP, "asynInt32")
+    field(OUT, "@asyn($(PORT),$(FLAG))MOVE")
+    info(asyn:READBACK, "1")
+    field(ZNAM, "OUT")
+    field(ONAM, "IN")
+}
+record(mbbi, "$(P)$(R)Position") {
+    field(DESC, "From the limit switches")
+    field(DTYP, "asynInt32")
+    field(INP, "@asyn($(PORT),$(FLAG))POSITION")
+    field(SCAN, "I/O Intr")
+    field(ZRVL, "0")
+    field(ZRST, "Unknown")
+    field(ZRSV, "INVALID")
+    field(ONVL, "1")
+    field(ONST, "OUT")
+    field(TWVL, "2")
+    field(TWST, "IN")
+    field(THVL, "3")
+    field(THST, "Between")
+    field(FRVL, "4")
+    field(FRST, "Switch conflict")
+    field(FRSV, "MAJOR")
+}
+record(bi, "$(P)$(R)LimitIn") {
+    field(DESC, "Inserted limit switch")
+    field(DTYP, "asynInt32")
+    field(INP, "@asyn($(PORT),$(FLAG))LIMIT_IN")
+    field(SCAN, "I/O Intr")
+    field(ZNAM, "Off")
+    field(ONAM, "On")
+}
+record(bi, "$(P)$(R)LimitOut") {
+    field(DESC, "Retracted limit switch")
+    field(DTYP, "asynInt32")
+    field(INP, "@asyn($(PORT),$(FLAG))LIMIT_OUT")
+    field(SCAN, "I/O Intr")
+    field(ZNAM, "Off")
+    field(ONAM, "On")
+}
+record(bi, "$(P)$(R)Busy") {
+    field(DESC, "Move in progress")
+    field(DTYP, "asynInt32")
+    field(INP, "@asyn($(PORT),$(FLAG))BUSY")
+    field(SCAN, "I/O Intr")
+    field(ZNAM, "Idle")
+    field(ONAM, "Moving")
+}
+record(mbbi, "$(P)$(R)CommandStatus") {
+    field(DESC, "Result of the last move")
+    field(DTYP, "asynInt32")
+    field(INP, "@asyn($(PORT),$(FLAG))COMMAND")
+    field(SCAN, "I/O Intr")
+    field(ZRVL, "0")
+    field(ZRST, "Idle")
+    field(ONVL, "1")
+    field(ONST, "Moving")
+    field(TWVL, "2")
+    field(TWST, "Done")
+    field(THVL, "3")
+    field(THST, "Timeout")
+    field(THSV, "MAJOR")
+    field(FRVL, "4")
+    field(FRST, "Bus error")
+    field(FRSV, "MAJOR")
+}
+record(bo, "$(P)$(R)Lamp1") {
+    field(DESC, "Lamp 1")
+    field(DTYP, "asynInt32")
+    field(OUT, "@asyn($(PORT),$(FLAG))LAMP1")
+    info(asyn:READBACK, "1")
+    field(ZNAM, "Off")
+    field(ONAM, "On")
+}
+record(bi, "$(P)$(R)Lamp1Readback") {
+    field(DESC, "Lamp 1 output read back")
+    field(DTYP, "asynInt32")
+    field(INP, "@asyn($(PORT),$(FLAG))LAMP1_RBV")
+    field(SCAN, "I/O Intr")
+    field(ZNAM, "Off")
+    field(ONAM, "On")
+}
+record(bo, "$(P)$(R)Lamp2") {
+    field(DESC, "Lamp 2")
+    field(DTYP, "asynInt32")
+    field(OUT, "@asyn($(PORT),$(FLAG))LAMP2")
+    info(asyn:READBACK, "1")
+    field(ZNAM, "Off")
+    field(ONAM, "On")
+}
+record(bi, "$(P)$(R)Lamp2Readback") {
+    field(DESC, "Lamp 2 output read back")
+    field(DTYP, "asynInt32")
+    field(INP, "@asyn($(PORT),$(FLAG))LAMP2_RBV")
+    field(SCAN, "I/O Intr")
+    field(ZNAM, "Off")
+    field(ONAM, "On")
+}
+record(bi, "$(P)$(R)ValveIn") {
+    field(DESC, "Insert solenoid output read back")
+    field(DTYP, "asynInt32")
+    field(INP, "@asyn($(PORT),$(FLAG))SOL_IN")
+    field(SCAN, "I/O Intr")
+    field(ZNAM, "Off")
+    field(ONAM, "On")
+}
+record(bi, "$(P)$(R)ValveOut") {
+    field(DESC, "Retract solenoid output read back")
+    field(DTYP, "asynInt32")
+    field(INP, "@asyn($(PORT),$(FLAG))SOL_OUT")
+    field(SCAN, "I/O Intr")
+    field(ZNAM, "Off")
+    field(ONAM, "On")
+}
